@@ -87,6 +87,8 @@ else
        [ "$OCPN_TARGET" = "trixie-armhf" ] ||
        [ "$OCPN_TARGET" = "trixie-arm64" ] ||
        [ "$OCPN_TARGET" = "trixie" ] ||
+       [ "$OCPN_TARGET" = "forky-arm64" ] ||
+       [ "$OCPN_TARGET" = "forky" ] ||
        [ "$OCPN_TARGET" = "buster-armhf" ]; then
         cat >> build.sh << EOF$delimstrnum
         echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections
@@ -146,7 +148,7 @@ EOF$delimstrnum
             $delimstrnum=$(($delimstrnum + 1))
         elif [ "$WX_VER" = "33" ]; then
             echo "building for WX33"
-            if [ "$OCPN_TARGET" = "trixie" ] || [ "$OCPN_TARGET" = "bookworm" ]; then
+            if [ "$OCPN_TARGET" = "forky" ] || [ "$OCPN_TARGET" = "trixie" ] || [ "$OCPN_TARGET" = "bookworm" ]; then
                 cat >> build.sh << EOF$delimstrnum
                 echo "deb [trusted=yes] https://ppa.launchpadcontent.net/opencpn/opencpn/ubuntu noble main" | tee -a /etc/apt/sources.list
                 echo "deb-src [trusted=yes] https://ppa.launchpadcontent.net/opencpn/opencpn/ubuntu noble main" | tee -a /etc/apt/sources.list
