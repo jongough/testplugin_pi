@@ -87,6 +87,8 @@ else
        [ "$OCPN_TARGET" = "trixie-armhf" ] ||
        [ "$OCPN_TARGET" = "trixie-arm64" ] ||
        [ "$OCPN_TARGET" = "trixie" ] ||
+       [ "$OCPN_TARGET" = "forky-arm64" ] ||
+       [ "$OCPN_TARGET" = "forky" ] ||
        [ "$OCPN_TARGET" = "buster-armhf" ]; then
         cat >> build.sh << EOF$delimstrnum
         echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections
