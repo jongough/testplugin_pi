@@ -157,6 +157,7 @@ elseif (UNIX)
   execute_process(
     COMMAND "lsb_release" "-rs" OUTPUT_VARIABLE PKG_TARGET_VERSION
   )
+  message(STATUS "${CMLOC}lsb_release: PKG_TARGET_VERSION: ${PKG_TARGET_VERSION}")
   # Debian testing (e.g. forky) reports "n/a"; the "/" breaks package file names
   if ("${PKG_TARGET_VERSION}" STREQUAL "n/a")
     if ("$ENV{OCPN_TARGET}" MATCHES "^forky")
