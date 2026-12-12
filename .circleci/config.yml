@@ -45,8 +45,8 @@ workflows:
 #              <<: *std-filters
 #          - build-msvc-wx33-win64:
 #              <<: *std-filters
-          - build-debian-arm64-14-forky:
-              <<: *std-filters
+#          - build-debian-arm64-14-forky:
+#              <<: *std-filters
           - build-debian-x86_64-14-forky:
               <<: *std-filters
 #          - build-debian-armhf-13-trixie:
