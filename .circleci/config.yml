@@ -386,7 +386,6 @@ jobs:
         - BUILD_ENV=debian
         - WX_VER: 32
         - BUILD_GTK3: true
-        - SDK_VER: 26.08PKG_TARGET_VERSION
         - DEPLOY_USE_ORB: true
         steps:
         - checkout
