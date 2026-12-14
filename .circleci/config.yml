@@ -147,7 +147,7 @@ jobs:
         - image: cimg/android:2023.12-ndk
         resource_class: large
         environment:
-        - OCPN_TARGET:  android-arm64
+        - OCPN_TARGET: android-arm64
         - DEPLOY_USE_ORB: true
         - INSTALL_PYTHON: true
         steps:
@@ -161,7 +161,7 @@ jobs:
         - image: cimg/android:2022.12-ndk
         resource_class: large
         environment:
-        - OCPN_TARGET:  android-armhf
+        - OCPN_TARGET: android-armhf
         - DEPLOY_USE_ORB: true
         - INSTALL_PYTHON: true
         steps:
@@ -174,11 +174,11 @@ jobs:
         macos:
             xcode: 15.4.0
         environment:
-            OCPN_TARGET: macos
-            CMAKE_BUILD_PARALLEL_LEVEL: 2
-            WX_VER: 32
-            DEPLOY_USE_ORB: false
-            INSTALL_PYTHON: false
+        - OCPN_TARGET: macos
+        - CMAKE_BUILD_PARALLEL_LEVEL: 2
+        - WX_VER: 32
+        - DEPLOY_USE_ORB: false
+        - INSTALL_PYTHON: false
         steps:
         - checkout
         - run: sudo chmod go+w /usr/local
@@ -244,7 +244,7 @@ jobs:
             image: ubuntu-2404:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: aarch64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -260,7 +260,7 @@ jobs:
         machine:
             image: ubuntu-2404:current
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: x86_64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -278,7 +278,7 @@ jobs:
             image: ubuntu-2404:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: aarch64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -295,7 +295,7 @@ jobs:
             image: ubuntu-2404:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: aarch64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -312,7 +312,7 @@ jobs:
             image: ubuntu-2404:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: aarch64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -328,7 +328,7 @@ jobs:
         machine:
             image: ubuntu-2404:current
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: x86_64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -345,7 +345,7 @@ jobs:
         machine:
             image: ubuntu-2404:current
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: x86_64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -362,7 +362,7 @@ jobs:
         machine:
             image: ubuntu-2404:current
         environment:
-        - OCPN_TARGET:  flatpak
+        - OCPN_TARGET: flatpak
         - BUILD_ARCH: x86_64
         - FLATPAK_BRANCH: stable
         - CLOUDSMITH_PKG_EXT: gz
@@ -380,10 +380,10 @@ jobs:
             image: ubuntu-2604:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET=forky-arm64
-        - DOCKER_IMAGE=arm64v8/debian:forky
-        - BUILD_FLAGS=-j3
-        - BUILD_ENV=debian
+        - OCPN_TARGET: forky-arm64
+        - DOCKER_IMAGE: arm64v8/debian:forky
+        - BUILD_FLAGS: -j3
+        - BUILD_ENV: debian
         - WX_VER: 32
         - BUILD_GTK3: true
         - DEPLOY_USE_ORB: true
@@ -398,12 +398,12 @@ jobs:
         machine:
             image: ubuntu-2604:current
         environment:
-        - OCPN_TARGET=forky
+        - OCPN_TARGET: forky
         - BUILD_GTK3: true
         - WX_VER: 32
         - DEPLOY_USE_ORB: true
-        - BUILD_ENV=debian
-        - DOCKER_IMAGE=debian:forky
+        - BUILD_ENV: debian
+        - DOCKER_IMAGE: debian:forky
         steps:
         - checkout
         - run: chmod a+x ci/*.sh
@@ -416,10 +416,10 @@ jobs:
             image: ubuntu-2204:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET=trixie-armhf
-        - DOCKER_IMAGE=arm32v7/debian:trixie
-        - BUILD_FLAGS=-j3
-        - BUILD_ENV=debian
+        - OCPN_TARGET: trixie-armhf
+        - DOCKER_IMAGE: arm32v7/debian:trixie
+        - BUILD_FLAGS: -j3
+        - BUILD_ENV: debian
         - WX_VER: 32
         - BUILD_GTK3: true
         - DEPLOY_USE_ORB: true
@@ -435,10 +435,10 @@ jobs:
             image: ubuntu-2204:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET=trixie-arm64
-        - DOCKER_IMAGE=arm64v8/debian:trixie
-        - BUILD_FLAGS=-j3
-        - BUILD_ENV=debian
+        - OCPN_TARGET: trixie-arm64
+        - DOCKER_IMAGE: arm64v8/debian:trixie
+        - BUILD_FLAGS: -j3
+        - BUILD_ENV: debian
         - WX_VER: 32
         - BUILD_GTK3: true
         - DEPLOY_USE_ORB: true
@@ -457,8 +457,8 @@ jobs:
         - BUILD_GTK3: true
         - WX_VER: 32
         - DEPLOY_USE_ORB: true
-        - BUILD_ENV=debian
-        - DOCKER_IMAGE=debian:trixie
+        - BUILD_ENV: debian
+        - DOCKER_IMAGE: debian:trixie
         steps:
         - checkout
         - run: chmod a+x ci/*.sh
@@ -471,10 +471,10 @@ jobs:
             image: ubuntu-2204:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET=bookworm-armhf
-        - DOCKER_IMAGE=arm32v7/debian:bookworm
-        - BUILD_FLAGS=-j3
-        - BUILD_ENV=debian
+        - OCPN_TARGET: bookworm-armhf
+        - DOCKER_IMAGE: arm32v7/debian:bookworm
+        - BUILD_FLAGS: -j3
+        - BUILD_ENV: debian
         - WX_VER: 32
         - BUILD_GTK3: true
         - DEPLOY_USE_ORB: true
@@ -490,10 +490,10 @@ jobs:
             image: ubuntu-2204:current
             resource_class: arm.medium
         environment:
-        - OCPN_TARGET=bookworm-arm64
-        - DOCKER_IMAGE=arm64v8/debian:bookworm
-        - BUILD_FLAGS=-j3
-        - BUILD_ENV=debian
+        - OCPN_TARGET: bookworm-arm64
+        - DOCKER_IMAGE: arm64v8/debian:bookworm
+        - BUILD_FLAGS: -j3
+        - BUILD_ENV: debian
         - WX_VER: 32
         - BUILD_GTK3: true
         - DEPLOY_USE_ORB: true
@@ -512,8 +512,8 @@ jobs:
         - BUILD_GTK3: true
         - WX_VER: 32
         - DEPLOY_USE_ORB: true
-        - BUILD_ENV=debian
-        - DOCKER_IMAGE=debian:bookworm
+        - BUILD_ENV: debian
+        - DOCKER_IMAGE: debian:bookworm
         steps:
         - checkout
         - run: chmod a+x ci/*.sh
@@ -526,11 +526,11 @@ jobs:
         docker:
         - image: cimg/base:edge-22.04
         environment:
-        - BUILD_GTK3: true
         - OCPN_TARGET: jammy
+        - BUILD_GTK3: true
         - WX_VER: 32
         - DEPLOY_USE_ORB: true
-        - BUILD_ENV=ubuntu
+        - BUILD_ENV: ubuntu
         steps:
         - checkout
         - run:
