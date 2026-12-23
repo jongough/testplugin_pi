@@ -5,7 +5,7 @@ clone_depth: 10
 
 platform:
   - x64
-  - Win32
+#  - Win32
 
 configuration: Release
 test: OFF
