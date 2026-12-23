@@ -70,7 +70,12 @@ python -m pip install -q cryptography
 :: Install pre-compiled wxWidgets and other DLL; add required paths.
 ::
 set SCRIPTDIR=%~dp0
-if "%~1"=="wx33" (
+if "%~1"=="wx34" (
+  set "WXWIN=%SCRIPTDIR%..\cache\wxWidgets-3.4.0"
+  set "wxWidgets_ROOT_DIR=!WXWIN!"
+  set "wxWidgets_LIB_DIR=!WXWIN!\lib\vc14x_x64_dll"
+  set "TARGET_TUPLE=msvc-wx34-x64"
+) else if "%~1"=="wx33" (
   set "WXWIN=%SCRIPTDIR%..\cache\wxWidgets-3.3.4"
   set "wxWidgets_ROOT_DIR=!WXWIN!"
   set "wxWidgets_LIB_DIR=!WXWIN!\lib\vc14x_x64_dll"
