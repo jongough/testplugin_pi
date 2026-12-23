@@ -4,8 +4,8 @@ clone_depth: 10
 
 
 platform:
-  - x64
-#  - Win32
+#  - x64
+  - Win32
 
 configuration: Release
 test: OFF
@@ -20,8 +20,10 @@ environment:
 
 ## This can be built in Circleci and is currently the FE2 default
 ##
-  - job_name: Visual Studio 2022
+  - job_name: Visual Studio 2022 wx32
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
+#  - job_name: Visual Studio 2022 wx34
+#    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
 
 
 matrix:
@@ -59,7 +61,31 @@ for:
 -
   matrix:
     only:
-      - job_name: Visual Studio 2022
+      - job_name: Visual Studio 2022 wx32
+  install:
+    - call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars32.bat"
+    - set WX_VER=32
+    - set WXWIN=C:\wxWidgets-3.2.1
+    - set wxWidgets_ROOT_DIR=%WXWIN%
+    - set wxWidgets_LIB_DIR=%WXWIN%\lib\vc_dll
+    - set cmake_parms=-A Win32
+    - SET PATH=%PATH%;%WXWIN%;%wxWidgets_LIB_DIR%;C:\Program Files\Poedit\Gettexttools\bin
+
+    # install dependencies:
+    - choco install poedit
+    - choco install git
+    - choco install wget
+
+    # Download and unzip wxwidgets
+    - wget -nv https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.1/wxMSW-3.4.0_vc14x_Dev.7z
+    - wget -nv https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.1/wxWidgets-3.4.0-headers.7z
+    - 7z x -o%WXWIN% wxMSW-3.2.1_vc14x_Dev.7z
+    - 7z x -o%WXWIN% wxWidgets-3.2.1-headers.7z
+
+-
+  matrix:
+    only:
+      - job_name: Visual Studio 2022 wx34
   install:
     - call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars32.bat"
     - set WX_VER=34
