@@ -13,12 +13,7 @@ test: OFF
 environment:
   OCPN_TARGET: MSVC
 
-branches:
-  only:
-    - master
-    - updates
-
-    # use enviornment matrix with job_name to allow build of one or more environments
+# use enviornment matrix with job_name to allow build of one or more environments
   matrix:
   - job_name: Visual Studio 2017
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
