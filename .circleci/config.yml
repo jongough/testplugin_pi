@@ -43,8 +43,8 @@ workflows:
 #              <<: *std-filters
 #          - build-msvc-wx32-2022:
 #              <<: *std-filters
-          - build-msvc-wx34-win64:
-              <<: *std-filters
+#          - build-msvc-wx34-win64:
+#              <<: *std-filters
 #          - build-debian-arm64-14-forky:
 #              <<: *std-filters
 #          - build-debian-x86_64-14-forky:
