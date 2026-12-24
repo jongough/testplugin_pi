@@ -101,14 +101,13 @@ for:
 
     # install dependencies:
     - choco install poedit
-#    - choco install git -y
+    - choco install git -y
     - choco install wget -y
 
     # Download and unzip wxwidgets
     - wget -nv https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxMSW-3.4.0_vc14x_x64_Dev.7z
-
     - wget -nv https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxWidgets-3.4.0-headers.7z
-    - 7z x -o%WXWIN% wxMSW-3.4.0_vc14x_Dev.7z
+    - 7z x -o%WXWIN% wxMSW-3.4.0_vc14x_x64_Dev.7z
     - 7z x -o%WXWIN% wxWidgets-3.4.0-headers.7z
 
 before_build:
