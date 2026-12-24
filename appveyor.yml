@@ -117,10 +117,7 @@ before_build:
   - cd c:\project\ocpn_project
   - git submodule update --init opencpn-libs
   - ps: Start-FileDownload https://downloads.sourceforge.net/project/opencpnplugins/opencpn_packaging_data/PVW32Con.exe
-  - del build
-  - md build
-  - cd build
-#  - rm -rf build && mkdir build && cd build
+  - rm -Recurse -Force build && mkdir build && cd build
   - ps: Start-FileDownload https://sourceforge.net/projects/opencpnplugins/files/opencpn.lib
   - ps: Start-FileDownload https://download.opencpn.org/s/oibxM3kzfzKcSc3/download -FileName OpenCPN_buildwin-4.99a.7z
   - cmd: 7z x -y OpenCPN_buildwin-4.99a.7z -oc:\project\ocpn_project\buildwin
