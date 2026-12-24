@@ -529,7 +529,7 @@ jobs:
             no_output_timeout: 30m
         - deploy-code
 ## KEEP needed for OpenCPN v5.8 Jammy wx32 build
-#    build-ubuntu-x86_64-2204-jammy:
+    build-ubuntu-x86_64-2204-jammy:
 #        docker:
 #        - image: cimg/base:edge-22.04
         machine: true
