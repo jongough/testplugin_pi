@@ -106,6 +106,7 @@ for:
     - choco install git -y
     - choco install wget -y
     - choco install 7zip -y
+    - choco install gettext -y
 
     # Download and unzip wxwidgets
     - wget -nv https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxMSW-3.4.0_vc14x_x64_Dev.7z
