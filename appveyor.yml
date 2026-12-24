@@ -10,10 +10,10 @@ platform:
 configuration: Release
 test: OFF
 
-build_cloud: jon-mint docker
+#build_cloud: jon-mint docker
 #build_cloud: WIN11-JON
 #image: Windows
-#build_cloud: WIN11-JON Docker
+build_cloud: WIN11-JON Docker
 image: Windows-docker
 
 environment:
