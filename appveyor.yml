@@ -29,7 +29,7 @@ environment:
 #  - job_name: Visual Studio 2022 wx32
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
   - job_name: Visual Studio 2022 wx34
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio Community 2022
 
 
 matrix:
