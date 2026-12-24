@@ -144,7 +144,8 @@ jobs:
         machine: true
         resource_class: jongough/linux
         steps:
-            -run echo "Hi I'm on Runners!"
+            -run: echo "Hi I'm on Runners!"
+
 ## ---------------------
 ## OpenCPN 5.8 Plugins
 ## ---------------------
