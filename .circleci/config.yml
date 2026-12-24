@@ -18,6 +18,7 @@ std-filters: &std-filters
 workflows:
     build_all:
         jobs:
+            - linux-runner-test
 ## --------------------
 ## OpenCPN 5.14 Plugins
 ## ----------------------
@@ -139,6 +140,11 @@ commands:
 # provide the wxWidgets QT information.
 
 jobs:
+    linux-runner-test:
+        machine: true
+        resource_class: jongough/linux
+        steps:
+            -run echo "Hi I'm on Runners!"
 ## ---------------------
 ## OpenCPN 5.8 Plugins
 ## ---------------------
