@@ -60,11 +60,11 @@ workflows:
 #              <<: *std-filters
 #          - build-debian-arm64-12-bookworm:
 #              <<: *std-filters
-#          - build-debian-x86_64-12-bookworm:
-#              <<: *std-filters
-## KEEP needed for Jammy with wx32
-          - build-ubuntu-x86_64-2204-jammy:
+          - build-debian-x86_64-12-bookworm:
               <<: *std-filters
+## KEEP needed for Jammy with wx32
+#          - build-ubuntu-x86_64-2204-jammy:
+#              <<: *std-filters
 #          - build-macos-universal:
 #              <<: *std-filters
 
@@ -512,8 +512,10 @@ jobs:
             no_output_timeout: 30m
         - deploy-code
     build-debian-x86_64-12-bookworm:
-        machine:
-            image: ubuntu-2404:current
+#        machine:
+#            image: ubuntu-2404:current
+        machine: true
+        resource_class: jongough/linux
         environment:
         - OCPN_TARGET: bookworm
         - BUILD_GTK3: true
@@ -530,10 +532,8 @@ jobs:
         - deploy-code
 ## KEEP needed for OpenCPN v5.8 Jammy wx32 build
     build-ubuntu-x86_64-2204-jammy:
-#        docker:
-#        - image: cimg/base:edge-22.04
-        machine: true
-        resource_class: jongough/linux
+        docker:
+        - image: cimg/base:edge-22.04
         environment:
         - OCPN_TARGET: jammy
         - BUILD_GTK3: true
