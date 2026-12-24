@@ -94,8 +94,8 @@ for:
     only:
       - job_name: Visual Studio 2022 wx34
   install:
-#    - call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
-    - call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat"
+    - call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+#    - call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat"
     - set WX_VER=34
     - set WXWIN=C:\wxWidgets-3.4.0
     - set wxWidgets_ROOT_DIR=%WXWIN%
