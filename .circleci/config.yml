@@ -18,7 +18,7 @@ std-filters: &std-filters
 workflows:
     build_all:
         jobs:
-            - linux-runner-test
+#            - linux-runner-test
 ## --------------------
 ## OpenCPN 5.14 Plugins
 ## ----------------------
@@ -63,8 +63,8 @@ workflows:
 #          - build-debian-x86_64-12-bookworm:
 #              <<: *std-filters
 ## KEEP needed for Jammy with wx32
-#          - build-ubuntu-x86_64-2204-jammy:
-#              <<: *std-filters
+          - build-ubuntu-x86_64-2204-jammy:
+              <<: *std-filters
 #          - build-macos-universal:
 #              <<: *std-filters
 
@@ -529,9 +529,11 @@ jobs:
             no_output_timeout: 30m
         - deploy-code
 ## KEEP needed for OpenCPN v5.8 Jammy wx32 build
-    build-ubuntu-x86_64-2204-jammy:
-        docker:
-        - image: cimg/base:edge-22.04
+#    build-ubuntu-x86_64-2204-jammy:
+#        docker:
+#        - image: cimg/base:edge-22.04
+        machine: true
+        resource_class: jongough/linux
         environment:
         - OCPN_TARGET: jammy
         - BUILD_GTK3: true
