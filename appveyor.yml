@@ -4,8 +4,8 @@ clone_depth: 10
 
 
 platform:
-#  - x64
-  - Win32
+  - x64
+#  - Win32
 
 configuration: Release
 test: OFF
@@ -24,10 +24,10 @@ environment:
 
 ## This can be built in Circleci and is currently the FE2 default
 ##
-  - job_name: Visual Studio 2022 wx32
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-#  - job_name: Visual Studio 2022 wx34
+#  - job_name: Visual Studio 2022 wx32
 #    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
+  - job_name: Visual Studio 2022 wx34
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
 
 
 matrix:
