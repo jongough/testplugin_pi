@@ -10,6 +10,10 @@ platform:
 configuration: Release
 test: OFF
 
+#build_cloud: jon-mint docker
+build_cloud: WIN11-JON
+image: Windows
+
 environment:
   OCPN_TARGET: MSVC
 
