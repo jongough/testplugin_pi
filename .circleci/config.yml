@@ -457,8 +457,10 @@ jobs:
             no_output_timeout: 30m
         - deploy-code
     build-debian-x86_64-13-trixie:
-        machine:
-            image: ubuntu-2404:current
+#        machine:
+#            image: ubuntu-2404:current
+        machine: true
+        resource_class: jongough/linux
         environment:
         - OCPN_TARGET: trixie
         - BUILD_GTK3: true
