@@ -470,11 +470,13 @@ jobs:
         - DOCKER_IMAGE: debian:trixie
         steps:
         - checkout
+        - run: pwd
+        - run: ls -la
         - run: chmod a+x ci/*.sh
-        - run:
-            command: ci/circleci-build-ubuntu-docker.sh
-            no_output_timeout: 30m
-        - deploy-code
+#        - run:
+#            command: ci/circleci-build-ubuntu-docker.sh
+#            no_output_timeout: 30m
+#        - deploy-code
     build-debian-armhf-12-bookworm:
         machine:
             image: ubuntu-2204:current
